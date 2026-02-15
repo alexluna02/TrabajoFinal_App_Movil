@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1A1A2E"
+    tools:context=".NuevoPedidoFragment">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <!-- Título y Botón QR -->
+        <TextView
+            android:id="@+id/tv_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Nuevo Pedido"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/btn_scan_qr_fragment"/>
+
+        <Button
+            android:id="@+id/btn_scan_qr_fragment"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Leer QR"
+            app:icon="@android:drawable/ic_menu_camera"
+            app:layout_constraintTop_toTopOf="@+id/tv_title"
+            app:layout_constraintBottom_toBottomOf="@+id/tv_title"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+        <!-- Campos de texto -->
+        <EditText
+            android:id="@+id/et_cliente"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:hint="Nombre del Cliente"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#0F3460"
+            app:layout_constraintTop_toBottomOf="@+id/tv_title"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="16dp"/>
+
+        <EditText
+            android:id="@+id/et_telefono"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:hint="Teléfono"
+            android:inputType="phone"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#0F3460"
+            app:layout_constraintTop_toBottomOf="@+id/et_cliente"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="8dp"/>
+
+        <EditText
+            android:id="@+id/et_direccion"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:hint="Dirección"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#0F3460"
+            app:layout_constraintTop_toBottomOf="@+id/et_telefono"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="8dp"/>
+
+        <EditText
+            android:id="@+id/et_detalle"
+            android:layout_width="0dp"
+            android:layout_height="100dp"
+            android:hint="Detalle del Pedido"
+            android:gravity="top"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#0F3460"
+            app:layout_constraintTop_toBottomOf="@+id/et_direccion"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="8dp"/>
+
+        <!-- Tipo de Pago -->
+        <RadioGroup
+            android:id="@+id/rg_tipo_pago"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintTop_toBottomOf="@+id/et_detalle"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="16dp">
+
+            <RadioButton
+                android:id="@+id/rb_efectivo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Efectivo"
+                android:textColor="#FFFFFF"
+                android:checked="true"/>
+
+            <RadioButton
+                android:id="@+id/rb_transferencia"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Transferencia"
+                android:textColor="#FFFFFF"
+                android:layout_marginStart="16dp"/>
+        </RadioGroup>
+
+        <!-- Cámara -->
+        <Button
+            android:id="@+id/btn_tomar_foto"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Tomar Foto"
+            android:backgroundTint="#E94560"
+            app:layout_constraintTop_toBottomOf="@+id/rg_tipo_pago"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/iv_foto_preview"
+            android:layout_marginTop="16dp"
+            app:layout_constraintHorizontal_chainStyle="packed"/>
+
+        <ImageView
+            android:id="@+id/iv_foto_preview"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:scaleType="centerCrop"
+            android:src="@android:drawable/ic_menu_camera"
+            app:layout_constraintTop_toTopOf="@+id/btn_tomar_foto"
+            app:layout_constraintBottom_toBottomOf="@+id/btn_tomar_foto"
+            app:layout_constraintStart_toEndOf="@+id/btn_tomar_foto"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginStart="16dp"/>
+
+        <!-- Botón Guardar -->
+        <Button
+            android:id="@+id/btn_guardar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Guardar Pedido"
+            android:backgroundTint="#16213E"
+            android:textColor="#FFFFFF"
+            app:layout_constraintTop_toBottomOf="@+id/btn_tomar_foto"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="24dp"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>
