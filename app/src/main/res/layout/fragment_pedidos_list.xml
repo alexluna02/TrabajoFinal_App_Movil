@@ -4,24 +4,55 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#1A1A2E"
+    android:background="#F5F5F5" 
     tools:context=".PedidosListFragment">
 
-    <Button
-        android:id="@+id/btn_sincronizar_todo"
-        android:layout_width="match_parent"
+    <!-- Contenedor para los botones de acción -->
+    <LinearLayout
+        android:id="@+id/ll_action_buttons"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="Sincronizar Pedidos Pendientes"
-        android:layout_margin="16dp"
-        android:backgroundTint="#E94560"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="16dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_sincronizar_todo"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_weight="1"
+            android:text="Sincronizar"
+            android:backgroundTint="#4CAF50"
+            android:textColor="#FFFFFF"
+            app:cornerRadius="16dp"
+            app:icon="@android:drawable/ic_popup_sync"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_exportar_csv"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:text="Exportar"
+            app:icon="@android:drawable/ic_menu_save"
+            app:strokeColor="#4CAF50"
+            android:textColor="#4CAF50"/>
+
+    </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_pedidos"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="8dp"
-        app:layout_constraintTop_toBottomOf="@+id/btn_sincronizar_todo"
+        android:layout_marginTop="16dp"
+        android:paddingBottom="8dp"
+        android:clipToPadding="false"
+        app:layout_constraintTop_toBottomOf="@+id/ll_action_buttons"
         app:layout_constraintBottom_toBottomOf="parent"
         tools:listitem="@layout/list_item_pedido"/>
 

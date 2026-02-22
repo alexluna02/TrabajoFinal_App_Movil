@@ -5,8 +5,8 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#1A1A2E"
-    android:fitsSystemWindows="true" 
+    android:background="#FFFFFF"
+    android:fitsSystemWindows="true"
     tools:context=".MainActivity">
 
     <!-- Contenedor para los fragments -->
@@ -17,35 +17,37 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toTopOf="@+id/action_buttons_container" />
 
-    <!-- Botones de acción -->
-    <LinearLayout
+    <!-- Barra de botones con estado de selección (ToggleGroup) y estilo blanco/verde -->
+    <com.google.android.material.button.MaterialButtonToggleGroup
         android:id="@+id/action_buttons_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
+        android:padding="12dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        android:padding="16dp"
-        android:gravity="center">
+        app:singleSelection="true"
+        app:selectionRequired="true"
+        app:checkedButton="@id/btn_ver_pedidos">
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_ver_pedidos"
+            style="?attr/materialButtonOutlinedStyle"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="60dp"
             android:layout_weight="1"
-            android:text="Ver Pedidos"
-            android:backgroundTint="#0F3460"
-            android:textColor="#FFFFFF"
-            android:layout_marginEnd="8dp"/>
+            android:textColor="#4CAF50"
+            app:strokeColor="#4CAF50"
+            android:text="Ver Pedidos" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_nuevo_pedido"
+            style="?attr/materialButtonOutlinedStyle"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="60dp"
             android:layout_weight="1"
-            android:text="Nuevo Pedido"
-            android:backgroundTint="#16213E"
-            android:textColor="#FFFFFF"
-            android:layout_marginStart="8dp"/>
-    </LinearLayout>
+            android:textColor="#4CAF50"
+            app:strokeColor="#4CAF50"
+            android:text="Nuevo Pedido" />
+
+    </com.google.android.material.button.MaterialButtonToggleGroup>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

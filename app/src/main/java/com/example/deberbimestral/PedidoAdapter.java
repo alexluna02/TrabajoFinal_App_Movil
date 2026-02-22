@@ -1,6 +1,7 @@
 package com.example.deberbimestral;
 
 import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,14 +11,16 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.button.MaterialButton;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class PedidoAdapter extends RecyclerView.Adapter<PedidoAdapter.PedidoViewHolder> {
 
     private List<Pedido> pedidos = new ArrayList<>();
-    private OnSyncClickListener syncListener;
     private OnItemClickListener itemClickListener;
+    private OnSyncClickListener syncClickListener;
 
     @NonNull
     @Override
@@ -30,23 +33,32 @@ public class PedidoAdapter extends RecyclerView.Adapter<PedidoAdapter.PedidoView
     @Override
     public void onBindViewHolder(@NonNull PedidoViewHolder holder, int position) {
         Pedido currentPedido = pedidos.get(position);
+
+        holder.tvPedidoTitle.setText(String.format("Pedido #%d", currentPedido.id));
         holder.tvClienteNombre.setText(currentPedido.nombreCliente);
+        holder.tvPedidoTelefono.setText(currentPedido.telefono);
         holder.tvEstado.setText(currentPedido.estado);
 
+        int statusColor;
         switch (currentPedido.estado) {
             case "Sincronizado":
-                holder.tvEstado.getBackground().setTint(Color.parseColor("#4CAF50"));
+                statusColor = Color.parseColor("#4CAF50"); // Verde
                 holder.btnSincronizar.setVisibility(View.GONE);
                 break;
             case "Error":
-                holder.tvEstado.getBackground().setTint(Color.parseColor("#F44336"));
+                statusColor = Color.parseColor("#F44336"); // Rojo
                 holder.btnSincronizar.setVisibility(View.VISIBLE);
                 break;
-            default:
-                holder.tvEstado.getBackground().setTint(Color.parseColor("#FFC107"));
+            default: // Pendiente
+                statusColor = Color.parseColor("#FFC107"); // Amarillo
                 holder.btnSincronizar.setVisibility(View.VISIBLE);
                 break;
         }
+        GradientDrawable statusBackground = new GradientDrawable();
+        statusBackground.setShape(GradientDrawable.RECTANGLE);
+        statusBackground.setColor(statusColor);
+        statusBackground.setCornerRadius(16f);
+        holder.tvEstado.setBackground(statusBackground);
     }
 
     @Override
@@ -60,14 +72,18 @@ public class PedidoAdapter extends RecyclerView.Adapter<PedidoAdapter.PedidoView
     }
 
     class PedidoViewHolder extends RecyclerView.ViewHolder {
-        private final TextView tvClienteNombre;
+        private final TextView tvPedidoTitle;
         private final TextView tvEstado;
-        private final Button btnSincronizar;
+        private final TextView tvClienteNombre;
+        private final TextView tvPedidoTelefono;
+        private final MaterialButton btnSincronizar;
 
         public PedidoViewHolder(@NonNull View itemView) {
             super(itemView);
-            tvClienteNombre = itemView.findViewById(R.id.tv_cliente_nombre);
+            tvPedidoTitle = itemView.findViewById(R.id.tv_pedido_title);
             tvEstado = itemView.findViewById(R.id.tv_estado);
+            tvClienteNombre = itemView.findViewById(R.id.tv_cliente_nombre);
+            tvPedidoTelefono = itemView.findViewById(R.id.tv_pedido_telefono);
             btnSincronizar = itemView.findViewById(R.id.btn_sincronizar_item);
 
             itemView.setOnClickListener(v -> {
@@ -79,27 +95,27 @@ public class PedidoAdapter extends RecyclerView.Adapter<PedidoAdapter.PedidoView
 
             btnSincronizar.setOnClickListener(v -> {
                 int position = getAdapterPosition();
-                if (syncListener != null && position != RecyclerView.NO_POSITION) {
-                    syncListener.onSyncClick(pedidos.get(position));
+                if (syncClickListener != null && position != RecyclerView.NO_POSITION) {
+                    syncClickListener.onSyncClick(pedidos.get(position));
                 }
             });
         }
     }
 
-    // --- Listeners ---
-    public interface OnSyncClickListener {
-        void onSyncClick(Pedido pedido);
-    }
-
-    public void setOnSyncClickListener(OnSyncClickListener listener) {
-        this.syncListener = listener;
-    }
-
+    // Listeners
     public interface OnItemClickListener {
         void onItemClick(Pedido pedido);
     }
 
     public void setOnItemClickListener(OnItemClickListener listener) {
         this.itemClickListener = listener;
+    }
+
+    public interface OnSyncClickListener {
+        void onSyncClick(Pedido pedido);
+    }
+
+    public void setOnSyncClickListener(OnSyncClickListener listener) {
+        this.syncClickListener = listener;
     }
 }

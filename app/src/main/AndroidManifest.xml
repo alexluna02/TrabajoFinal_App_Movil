@@ -18,30 +18,31 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.DeberBimestral"
-        android:usesCleartextTraffic="true"> <!-- Necesario para pruebas con http -->
+        android:usesCleartextTraffic="true">
 
-        <!-- Actividad de Splash (punto de entrada) -->
+        <!-- Metadato para la API Key de Google Maps -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyDHvoFCoq2GrgHTK3ZvcXY-07exyVlbUBQ" />
+
         <activity
             android:name=".SplashActivity"
             android:exported="true"
-            android:theme="@style/Theme.DeberBimestral.NoActionBar"> <!-- Sin barra de acción -->
+            android:theme="@style/Theme.DeberBimestral.NoActionBar">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <!-- Actividad de Login -->
         <activity
             android:name=".LoginActivity"
             android:exported="false" />
 
-        <!-- Actividad Principal -->
         <activity
             android:name=".MainActivity"
             android:exported="false" />
 
-        <!-- Provider para la cámara -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.provider"

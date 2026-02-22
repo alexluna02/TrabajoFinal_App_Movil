@@ -7,10 +7,8 @@ import retrofit2.converter.gson.GsonConverterFactory;
 
 public class RetrofitClient {
 
-    // IP para el dispositivo físico (Xiaomi)
-    private static final String BASE_URL = "http://172.20.140.31:3000";
-
-    // Para el emulador, la IP sería "http://10.0.2.2:3000";
+    // Apuntamos a la API desplegada en Render
+    private static final String BASE_URL = "https://api-m-viles-pedido.onrender.com/";
 
     private static Retrofit retrofit = null;
 
